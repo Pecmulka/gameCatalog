@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог компьютерных игр</title>
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="uk-navbar-container uk-margin" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="{% url 'game_list' %}">Каталог игр</a>
+
+            <!-- Категории -->
+            <ul class="uk-navbar-nav">
+                <li>
+                    <a href="#">Категории</a>
+                    <div class="uk-navbar-dropdown">
+                        <ul class="uk-nav uk-navbar-dropdown-nav">
+                            <li><a href="{% url 'game_list' %}">Все игры</a></li>
+                            {% for category in categories %}
+                            <li><a href="{% url 'category_games' category.id %}">{{ category.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="uk-navbar-right">
+            <!-- Поиск -->
+            <div class="uk-navbar-item">
+                <form class="uk-search uk-search-default" method="get" action="{% url 'search' %}">
+                    <span uk-search-icon></span>
+                    <input class="uk-search-input" type="search" name="q" placeholder="Поиск..." value="{{ search_query }}">
+                </form>
+            </div>
+
+            <!-- Авторизация -->
+            <ul class="uk-navbar-nav">
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'profile' %}">Профиль ({{ user.username }})</a></li>
+                <li><a href="{% url 'logout' %}">Выйти</a></li>
+                {% else %}
+                <li><a href="{% url 'login' %}">Войти</a></li>
+                <li><a href="{% url 'register' %}">Зарегистрироваться</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="uk-container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- UIkit JS -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>

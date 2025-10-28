@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Каталог игр</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body class="uk-background-muted">
+    <div class="uk-container uk-container-small uk-margin-large-top">
+        <div class="uk-card uk-card-default uk-card-large uk-card-body">
+            <a href="{% url 'game_list' %}" class="uk-button uk-button-text uk-margin-bottom">← Назад к каталогу</a>
+
+            <h1 class="uk-card-title uk-text-center">🔐 Вход в систему</h1>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="uk-alert-success" uk-alert>
+                <p>{{ message }}</p>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="uk-margin">
+                    <label class="uk-form-label">👤 Имя пользователя:</label>
+                    <input class="uk-input uk-form-large" type="text" name="username" required>
+                </div>
+                <div class="uk-margin">
+                    <label class="uk-form-label">🔒 Пароль:</label>
+                    <input class="uk-input uk-form-large" type="password" name="password" required>
+                </div>
+                <button class="uk-button uk-button-primary uk-button-large uk-width-1-1" type="submit">Войти</button>
+            </form>
+
+            <div class="uk-text-center uk-margin-top">
+                <p>Нет аккаунта? <a href="{% url 'register' %}" class="uk-button uk-button-text">Зарегистрируйтесь</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+</body>
+</html>
